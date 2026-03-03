@@ -1,0 +1,75 @@
+[
+  {
+    "id": 1,
+    "category": "backend",
+    "description": "FastAPI backend with health, chat, and streaming endpoints using Claude SDK",
+    "steps": [
+      "Load the `fastapi`, `claude-sdk`, `env-credentials`, and `uv` skills for implementation patterns",
+      "Create backend/ directory with pyproject.toml using uv init — add dependencies: fastapi, uvicorn, sse-starlette, claude-code-sdk, python-dotenv",
+      "Create backend/main.py with FastAPI app on port 8080",
+      "Implement GET /api/health returning {\"status\": \"ok\"}",
+      "Implement in-memory conversation history store (dict of conversation_id -> list of messages)",
+      "Implement POST /api/chat accepting {\"message\": str} — calls Claude SDK, returns {\"response\": str}",
+      "Implement POST /api/chat/stream accepting {\"message\": str, \"conversation_id\": str|null} — returns SSE stream with {\"token\": str} chunks and final {\"done\": true}",
+      "Add system prompt: 'You are a helpful AI assistant. Keep responses concise.'",
+      "Enable CORS for localhost:3000 and localhost:5173",
+      "Load .env from project root using python-dotenv (credentials are auto-inherited by Claude SDK)",
+      "Test: start server with uv run uvicorn backend.main:app --port 8080, curl /api/health, POST /api/chat, POST /api/chat/stream"
+    ],
+    "passes": false
+  },
+  {
+    "id": 2,
+    "category": "frontend",
+    "description": "React + Vite frontend with dark theme chat UI and real-time streaming",
+    "steps": [
+      "Load the `react-vite` skill for exact frontend patterns",
+      "Create frontend/ using npm create vite@latest with React template",
+      "Install dependencies: react-markdown, react-syntax-highlighter, rehype-raw, remark-gfm",
+      "Configure vite.config.js with API proxy to http://localhost:8080",
+      "Create src/App.css with dark theme: background #0f0f1a, surfaces #1a1a2e, accent #6366f1",
+      "Create src/App.jsx with two-panel layout — sidebar (260px) on left, main chat area on right",
+      "Create src/components/CodeBlock.jsx — syntax-highlighted code blocks (oneDark theme) with copy-to-clipboard button",
+      "Create src/components/MessageBubble.jsx — user messages right-aligned indigo bg, bot messages left-aligned dark surface, avatars 'U' and 'AI'",
+      "Implement streaming fetch to POST /api/chat/stream — parse SSE tokens and append to current bot message in real-time",
+      "Add input area fixed at bottom: multi-line textarea (auto-grows, max 4 lines), indigo send button, Enter sends, Shift+Enter newline, disabled while streaming",
+      "Add animated typing indicator (three bouncing dots) while streaming",
+      "Add smooth auto-scroll to bottom as new tokens arrive",
+      "Test: start both backend and frontend, send a message, verify streaming response renders with markdown"
+    ],
+    "passes": false
+  },
+  {
+    "id": 3,
+    "category": "frontend",
+    "description": "Welcome screen, sidebar with conversations, and responsive layout",
+    "steps": [
+      "Load the `react-vite` skill for component patterns",
+      "Create src/components/WelcomeScreen.jsx — centered content with app icon/title, 3-4 suggested prompt buttons (e.g. 'Explain quantum computing', 'Write a Python sort function', 'What is the capital of France?')",
+      "Show WelcomeScreen when no messages in current conversation; clicking a suggestion sends it as a message",
+      "Create src/components/Sidebar.jsx — conversation list with auto-generated titles (first message truncated), 'New Chat' button at top, click to switch conversations, current one highlighted",
+      "Implement in-memory conversation switching — maintain multiple conversations in state",
+      "Add header bar with app title 'Claude Assistant'",
+      "Add responsive layout: screens < 768px hide sidebar by default, add hamburger menu to toggle it",
+      "Implement markdown rendering with react-markdown, rehype-raw, remark-gfm in MessageBubble",
+      "Test: verify welcome screen shows on load, create multiple conversations, switch between them, test responsive hamburger menu"
+    ],
+    "passes": false
+  },
+  {
+    "id": 4,
+    "category": "testing",
+    "description": "E2E tests with 4 screenshots and README with setup instructions",
+    "steps": [
+      "Load the `testing` and `playwright` skills for E2E and screenshot patterns",
+      "Start backend server (uv run uvicorn backend.main:app --port 8080) and frontend dev server",
+      "Capture screenshots/welcome.png — welcome screen with suggested prompts visible",
+      "Capture screenshots/conversation.png — after sending 'What is the capital of France?' with completed response",
+      "Capture screenshots/code-block.png — after sending 'Write a Python function to check if a number is prime' showing syntax-highlighted code",
+      "Capture screenshots/swagger-docs.png — FastAPI Swagger docs at http://localhost:8080/docs",
+      "Create README.md — title 'Claude Assistant — Professional AI Chatbot', all 4 screenshots, prerequisites, backend setup (uv), frontend setup (npm), usage instructions, project structure overview",
+      "Verify all 4 screenshots exist and are non-empty, README references them correctly"
+    ],
+    "passes": false
+  }
+]
