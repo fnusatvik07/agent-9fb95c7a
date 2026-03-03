@@ -1,0 +1,126 @@
+# AI Chatbot — FastAPI + React (Professional)
+
+A professional AI chatbot with a FastAPI streaming backend and React frontend.
+The backend uses the Claude Agent SDK for real LLM responses.
+The frontend renders markdown, highlights code, and streams responses in real-time.
+
+> Technical implementation patterns are available via skills in .claude/skills/.
+> Load relevant skills before coding — they have exact patterns to follow.
+
+## Technology Stack
+
+- Backend: Python, FastAPI, uvicorn, claude-code-sdk, python-dotenv, sse-starlette
+- Package manager: uv
+- Frontend: React (Vite), react-markdown, react-syntax-highlighter, rehype-raw, remark-gfm
+- LLM: Claude via Azure AI Foundry (credentials in .env, auto-inherited by Agent SDK)
+- No database — conversation history kept in memory
+
+## Credentials
+
+A `.env` file exists in the project root (pre-created, do NOT modify):
+- CLAUDE_CODE_USE_FOUNDRY=1
+- ANTHROPIC_FOUNDRY_API_KEY
+- ANTHROPIC_FOUNDRY_BASE_URL
+
+## Project Structure
+
+```
+backend/
+  main.py            — FastAPI server with streaming chat endpoint
+  pyproject.toml     — Python dependencies
+frontend/
+  src/App.jsx        — Main chat application component
+  src/App.css        — Dark theme styles
+  src/components/    — MessageBubble, Sidebar, WelcomeScreen, CodeBlock
+  vite.config.js     — Vite config with API proxy to backend
+screenshots/         — E2E test screenshots (4 required)
+README.md            — Setup and run instructions with screenshots
+.env                 — Foundry credentials (pre-existing, do not modify)
+```
+
+## Feature 1: FastAPI Backend with Streaming
+
+### Endpoints
+
+- POST /api/chat/stream
+  - Accepts: {"message": "user text", "conversation_id": "optional"}
+  - Returns: SSE stream — each line: {"token": "text"}, final line: {"done": true}
+
+- POST /api/chat
+  - Accepts: {"message": "user text"}
+  - Returns: {"response": "full response text"}
+
+- GET /api/health
+  - Returns: {"status": "ok"}
+
+### Requirements
+
+- Conversation history maintained in memory (multi-turn context)
+- System prompt: "You are a helpful AI assistant. Keep responses concise."
+- CORS enabled for localhost:3000 and localhost:5173
+- Runs on port 8080
+
+## Feature 2: Professional React Frontend
+
+### Layout
+
+- Two-panel layout: sidebar on left, main chat area on right
+- Dark theme: background #0f0f1a, surfaces #1a1a2e, accent #6366f1 (indigo)
+- Header bar with app title "Claude Assistant"
+- Sidebar width ~260px with conversation list
+
+### Welcome Screen
+
+- Shown when no messages in current conversation
+- Centered content with app icon/title
+- 3-4 suggested prompt buttons (e.g. "Explain quantum computing", "Write a Python sort function", "What is the capital of France?")
+- Clicking a suggestion sends it as a message
+
+### Message Rendering
+
+- Markdown rendering with code syntax highlighting (oneDark theme)
+- Copy-to-clipboard button on each code block
+- User messages: right-aligned, indigo background, white text, rounded corners
+- Bot messages: left-aligned, dark surface, light text, rounded corners
+- Avatars: "U" for user, "AI" for bot
+
+### Streaming UX
+
+- Tokens append in real-time to the current bot message bubble
+- Animated typing indicator (three bouncing dots) while streaming
+- Smooth auto-scroll to bottom as new tokens arrive
+
+### Sidebar
+
+- List of conversations with auto-generated titles (first message truncated)
+- "New Chat" button at top
+- Click to switch conversations, current one highlighted
+- In-memory only (no persistence)
+
+### Input Area
+
+- Fixed at bottom of chat area
+- Multi-line textarea (auto-grows, max 4 lines)
+- Send button (indigo) on the right
+- Enter sends, Shift+Enter for newline
+- Disabled while streaming
+
+### Responsive
+
+- Screens < 768px: sidebar hidden by default, hamburger menu toggles it
+
+## Feature 3: E2E Tests + Screenshots + README
+
+### Screenshots (4 required, all in screenshots/ directory)
+
+1. welcome.png — Welcome screen with suggested prompts visible
+2. conversation.png — After sending "What is the capital of France?" with completed response
+3. code-block.png — After sending "Write a Python function to check if a number is prime" showing syntax-highlighted code
+4. swagger-docs.png — FastAPI Swagger docs at http://localhost:8080/docs
+
+### README.md
+
+- Title: "Claude Assistant — Professional AI Chatbot"
+- Screenshots gallery (all 4)
+- Prerequisites, backend setup, frontend setup, usage instructions
+- Project structure overview
