@@ -1,0 +1,13 @@
+[project]
+name = "agent-9fb95c7a-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "claude-code-sdk>=0.0.25",
+    "fastapi>=0.134.0",
+    "python-dotenv>=1.2.1",
+    "sse-starlette>=3.3.1",
+    "uvicorn>=0.41.0",
+]

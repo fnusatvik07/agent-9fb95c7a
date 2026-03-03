@@ -16,7 +16,7 @@
       "Load .env from project root using python-dotenv (credentials are auto-inherited by Claude SDK)",
       "Test: start server with uv run uvicorn backend.main:app --port 8080, curl /api/health, POST /api/chat, POST /api/chat/stream"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 2,
