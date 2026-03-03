@@ -37,7 +37,7 @@
       "Add smooth auto-scroll to bottom as new tokens arrive",
       "Test: start both backend and frontend, send a message, verify streaming response renders with markdown"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 3,
@@ -54,7 +54,7 @@
       "Implement markdown rendering with react-markdown, rehype-raw, remark-gfm in MessageBubble",
       "Test: verify welcome screen shows on load, create multiple conversations, switch between them, test responsive hamburger menu"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": 4,
